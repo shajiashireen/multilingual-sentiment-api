@@ -1,21 +1,12 @@
-from transformers import pipeline
-
-sentiment_pipeline = pipeline(
-    "sentiment-analysis",
-    model="distilbert-base-uncased-finetuned-sst-2-english"
-)
+from textblob import TextBlob
 
 def analyze_sentiment(text: str):
-    if not text.strip():
-        return "Neutral 😐", 0.0
+    blob = TextBlob(text)
+    polarity = blob.sentiment.polarity
 
-    result = sentiment_pipeline(text)[0]
-    label = result["label"]
-    score = float(result["score"])
-
-    if label == "POSITIVE":
-        return "Positive 😊", score
-    elif label == "NEGATIVE":
-        return "Negative 😞", score
+    if polarity > 0.1:
+        return "Positive 😊", round(polarity, 2)
+    elif polarity < -0.1:
+        return "Negative 😞", round(abs(polarity), 2)
     else:
-        return "Neutral 😐", score
+        return "Neutral 😐", 0.0

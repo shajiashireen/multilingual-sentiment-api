@@ -1,7 +1,5 @@
 fastapi
 uvicorn
-transformers
-torch
-sentencepiece
+googletrans==4.0.0-rc1
+textblob
 jinja2
-python-multipart

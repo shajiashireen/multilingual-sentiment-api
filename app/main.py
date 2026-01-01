@@ -1,15 +1,17 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from fastapi import Request
 from pydantic import BaseModel
 
-from app.translator import translate_to_english
+from app.translator import translate_to_english, detect_language
 from app.sentiment import analyze_sentiment
 
 app = FastAPI()
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
-
 
 class TextRequest(BaseModel):
     text: str
@@ -21,19 +23,16 @@ def home(request: Request):
 
 
 @app.post("/analyze")
-def analyze_text(payload: TextRequest):
-    try:
-        text = payload.text.strip()
+def analyze(payload: TextRequest):
+    text = payload.text
+    lang = detect_language(text)
+    translated = translate_to_english(text)
+    sentiment, confidence = analyze_sentiment(translated)
 
-        translated = translate_to_english(text)
-        sentiment, confidence = analyze_sentiment(translated)
-
-        return {
-            "original_text": text,
-            "translated_text": translated,
-            "sentiment": sentiment,
-            "confidence": round(confidence, 3)
-        }
-
-    except Exception as e:
-        return JSONResponse(status_code=500, content={"error": str(e)})
+    return {
+        "original_text": text,
+        "detected_language": lang,
+        "translated_text": translated,
+        "sentiment": sentiment,
+        "confidence": confidence
+    }

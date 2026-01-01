@@ -1,15 +1,9 @@
-from transformers import pipeline
+from googletrans import Translator
 
-translator = pipeline(
-    "translation",
-    model="facebook/nllb-200-distilled-600M",
-    src_lang="auto",
-    tgt_lang="eng_Latn"
-)
+translator = Translator()
 
-def translate_to_english(text: str) -> str:
-    if not text.strip():
-        return ""
+def detect_language(text: str):
+    return translator.detect(text).lang
 
-    result = translator(text, max_length=512)
-    return result[0]["translation_text"]
+def translate_to_english(text: str):
+    return translator.translate(text, dest="en").text

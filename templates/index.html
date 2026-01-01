@@ -1,29 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>AI Multilingual Sentiment Analyzer</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8" />
+  <title>Cross-Lingual Sentiment Analysis Service</title>
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
+  <div class="card">
+    <h2>🌍Cross-Lingual Sentiment Analysis Service </h2>
 
-<div class="card">
-  <h1>🌍 AI Multilingual Sentiment Analyzer</h1>
-  <p class="subtitle">Detect language, translate & analyze emotion</p>
+    <textarea id="text" placeholder="Enter text in any language..."></textarea>
 
-  <textarea id="text" placeholder="Type any language here..."></textarea>
+    <button onclick="analyze()">Analyze</button>
 
-  <button onclick="analyze()">Analyze</button>
-
-  <div class="loader hidden" id="loader"></div>
-
-  <div class="result hidden" id="result">
-    <p><b>Detected Language:</b> <span id="lang"></span></p>
-    <p><b>Translated:</b> <span id="translated"></span></p>
-    <p><b>Sentiment:</b> <span id="sentiment"></span></p>
-    <p><b>Confidence:</b> <span id="confidence"></span></p>
+    <div id="result" class="result hidden">
+      <p><b>Detected Language:</b> <span id="lang"></span></p>
+      <p><b>Translated:</b> <span id="translated"></span></p>
+      <p><b>Sentiment:</b> <span id="sentiment"></span></p>
+      <p><b>Confidence:</b> <span id="confidence"></span></p>
+    </div>
   </div>
-</div>
 
-<script src="/static/script.js"></script>
+  <script src="/static/script.js"></script>
 </body>
 </html>
